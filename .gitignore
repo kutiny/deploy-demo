@@ -1,3 +1,5 @@
 .creds
 k8s/registry-secret.yml
 
+node_modules/
+.env*

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="A deep dive into the many ways to ship your web application — from bare metal to serverless, containers to the edge." />
+    <title>Deploy All The Things — Web App Deployment Strategies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ─── NAV ─── -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <div class="nav-brand">
+                <span class="brand-icon">⚡</span>
+                <span class="brand-text">Deploy<span class="brand-accent">All</span></span>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#overview" class="nav-link">Overview</a></li>
+                <li><a href="#methods" class="nav-link">Methods</a></li>
+                <li><a href="#comparison" class="nav-link">Compare</a></li>
+                <li><a href="#speaker" class="nav-link">Speaker</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ─── HERO ─── -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+            <div class="grid-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-eyebrow">
+                <span class="eyebrow-dot"></span>
+                <span>Live Talk · 2026</span>
+            </div>
+            <h1 class="hero-title">
+                Deploy<br />
+                <span class="title-gradient">All The Things</span>
+            </h1>
+            <p class="hero-subtitle">
+                A practical journey through every major strategy for shipping your web application to the world — from
+                bare iron to the serverless edge.
+            </p>
+            <div class="hero-tags">
+                <span class="tag">🖥 VPS</span>
+                <span class="tag">🐳 Docker</span>
+                <span class="tag">☸️ Kubernetes</span>
+                <span class="tag">⚡ Serverless</span>
+                <span class="tag">🌍 CDN/Edge</span>
+                <span class="tag">☁️ PaaS</span>
+            </div>
+            <div class="hero-cta">
+                <a href="#methods" class="btn btn-primary" id="hero-cta-methods">Explore Methods</a>
+                <a href="#comparison" class="btn btn-ghost" id="hero-cta-compare">See Comparison</a>
+            </div>
+        </div>
+        <div class="hero-terminal" aria-hidden="true">
+            <div class="terminal-bar">
+                <span class="t-dot t-red"></span>
+                <span class="t-dot t-yellow"></span>
+                <span class="t-dot t-green"></span>
+                <span class="t-title">terminal</span>
+            </div>
+            <div class="terminal-body" id="terminal-body">
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd">git push origin main</span>
+                </div>
+                <div class="t-line t-out">Enumerating objects: 3, done.</div>
+                <div class="t-line t-out">Writing objects: 100% (3/3), done.</div>
+                <div class="t-line"><span class="t-prompt">$</span> <span class="t-cmd typed"
+                        id="typed-cmd"></span><span class="t-cursor">▋</span></div>
+            </div>
+        </div>
+        <div class="scroll-hint" id="scroll-hint">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- ─── OVERVIEW ─── -->
+    <section class="section overview-section" id="overview">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">What to expect</span>
+                <h2 class="section-title">One talk, every option</h2>
+                <p class="section-desc">No matter your scale, team size, or budget — there's a deployment strategy built
+                    for you. We'll cover them all, with honest trade-offs.</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" id="stat-1">
+                    <div class="stat-number" data-target="7">0</div>
+                    <div class="stat-label">Deployment Methods</div>
+                </div>
+                <div class="stat-card" id="stat-2">
+                    <div class="stat-number" data-target="45">0</div>
+                    <div class="stat-label">Minutes of Content</div>
+                </div>
+                <div class="stat-card" id="stat-3">
+                    <div class="stat-number" data-target="12">0</div>
+                    <div class="stat-label">Live Demos</div>
+                </div>
+                <div class="stat-card" id="stat-4">
+                    <div class="stat-number" data-target="100">0</div>
+                    <div class="stat-label">% Practical</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── METHODS ─── -->
+    <section class="section methods-section" id="methods">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">The Full Spectrum</span>
+                <h2 class="section-title">Deployment methods</h2>
+                <p class="section-desc">Click any card to learn more about each approach.</p>
+            </div>
+            <div class="methods-grid">
+
+                <article class="method-card" id="method-vps" tabindex="0" role="button" aria-expanded="false">
+                    <div class="method-header">
+                        <div class="method-icon">🖥</div>
+                        <div class="method-meta">
+                            <span class="method-badge badge-blue">Traditional</span>
+                            <span class="method-difficulty">★★★☆☆</span>
+                        </div>
+                    </div>
+                    <h3 class="method-name">VPS / Bare Metal</h3>
+                    <p class="method-desc">Full control over a virtual or physical server. You own the OS, dependencies,
+                        and every config file.</p>
+                    <ul class="method-points">
+                        <li>SSH + systemd / PM2</li>
+                        <li>nginx reverse proxy</li>
+                        <li>Let's Encrypt TLS</li>
+                        <li>Total cost transparency</li>
+                    </ul>
+                    <div class="method-tools">
+                        <span class="tool-tag">DigitalOcean</span>
+                        <span class="tool-tag">Hetzner</span>
+                        <span class="tool-tag">Linode</span>
+                    </div>
+                    <div class="method-arrow">→</div>
+                </article>
+
+                <article class="method-card" id="method-paas" tabindex="0" role="button" aria-expanded="false">
+                    <div class="method-header">
+                        <div class="method-icon">☁️</div>
+                        <div class="method-meta">
+                            <span class="method-badge badge-purple">PaaS</span>
+                            <span class="method-difficulty">★★☆☆☆</span>
+                        </div>
+                    </div>
+                    <h3 class="method-name">Platform as a Service</h3>
+                    <p class="method-desc">Push code, let the platform handle infrastructure. Perfect for teams that
+                        want to move fast without ops overhead.</p>
+                    <ul class="method-points">
+                        <li>Auto scaling & dyno management</li>
+                        <li>Built-in addons (DB, cache)</li>
+                        <li>Review apps & pipelines</li>
+                        <li>Zero-config deploys</li>
+                    </ul>
+                    <div class="method-tools">
+                        <span class="tool-tag">Heroku</span>
+                        <span class="tool-tag">Railway</span>
+                        <span class="tool-tag">Render</span>
+                    </div>
+                    <div class="method-arrow">→</div>
+                </article>
+
+                <article class="method-card" id="method-docker" tabindex="0" role="button" aria-expanded="false">
+                    <div class="method-header">
+                        <div class="method-icon">🐳</div>
+                        <div class="method-meta">
+                            <span class="method-badge badge-cyan">Containers</span>
+                            <span class="method-difficulty">★★★☆☆</span>
+                        </div>
+                    </div>
+                    <h3 class="method-name">Docker Containers</h3>
+                    <p class="method-desc">Package your app and its entire runtime into a portable image. Build once,
+                        run anywhere.</p>
+                    <ul class="method-points">
+                        <li>Consistent dev/prod environments</li>
+                        <li>Docker Compose for local stacks</li>
+                        <li>Multi-stage builds</li>
+                        <li>Image registries (ECR, GHCR)</li>
+                    </ul>
+                    <div class="method-tools">
+                        <span class="tool-tag">Docker</span>
+                        <span class="tool-tag">Podman</span>
+                        <span class="tool-tag">Compose</span>
+                    </div>
+                    <div class="method-arrow">→</div>
+                </article>
+
+                <article class="method-card method-card--featured" id="method-k8s" tabindex="0" role="button"
+                    aria-expanded="false">
+                    <div class="method-header">
+                        <div class="method-icon">☸️</div>
+                        <div class="method-meta">
+                            <span class="method-badge badge-orange">Orchestration</span>
+                            <span class="method-difficulty">★★★★★</span>
+                        </div>
+                    </div>
+                    <h3 class="method-name">Kubernetes</h3>
+                    <p class="method-desc">The industry standard for container orchestration at scale. Powerful,
+                        complex, and incredibly flexible.</p>
+                    <ul class="method-points">
+                        <li>Declarative YAML manifests</li>
+                        <li>Self-healing & rolling updates</li>
+                        <li>Horizontal pod autoscaling</li>
+                        <li>Helm charts & GitOps</li>
+                    </ul>
+                    <div class="method-tools">
+                        <span class="tool-tag">EKS</span>
+                        <span class="tool-tag">GKE</span>
+                        <span class="tool-tag">k3s</span>
+                        <span class="tool-tag">Helm</span>
+                    </div>
+                    <div class="method-arrow">→</div>
+                </article>
+
+                <article class="method-card" id="method-serverless" tabindex="0" role="button" aria-expanded="false">
+                    <div class="method-header">
+                        <div class="method-icon">⚡</div>
+                        <div class="method-meta">
+                            <span class="method-badge badge-yellow">Serverless</span>
+                            <span class="method-difficulty">★★☆☆☆</span>
+                        </div>
+                    </div>
+                    <h3 class="method-name">Serverless Functions</h3>
+                    <p class="method-desc">Write functions, forget servers. Execute on demand, pay per invocation.
+                        Scales to zero automatically.</p>
+                    <ul class="method-points">
+                        <li>Event-driven execution</li>
+                        <li>No idle cost</li>
+                        <li>Cold start trade-off</li>
+                        <li>Managed runtimes</li>
+                    </ul>
+                    <div class="method-tools">
+                        <span class="tool-tag">AWS Lambda</span>
+                        <span class="tool-tag">Cloud Functions</span>
+                        <span class="tool-tag">Netlify Fn</span>
+                    </div>
+                    <div class="method-arrow">→</div>
+                </article>
+
+                <article class="method-card" id="method-static" tabindex="0" role="button" aria-expanded="false">
+                    <div class="method-header">
+                        <div class="method-icon">🌍</div>
+                        <div class="method-meta">
+                            <span class="method-badge badge-green">Static / Edge</span>
+                            <span class="method-difficulty">★☆☆☆☆</span>
+                        </div>
+                    </div>
+                    <h3 class="method-name">Static Hosting & CDN</h3>
+                    <p class="method-desc">Pre-built assets served from a global edge network. Instantaneous load times,
+                        near-zero ops.</p>
+                    <ul class="method-points">
+                        <li>JAMstack / SSG patterns</li>
+                        <li>Global CDN distribution</li>
+                        <li>Instant cache invalidation</li>
+                        <li>CI/CD preview deploys</li>
+                    </ul>
+                    <div class="method-tools">
+                        <span class="tool-tag">Vercel</span>
+                        <span class="tool-tag">Netlify</span>
+                        <span class="tool-tag">Cloudflare Pages</span>
+                    </div>
+                    <div class="method-arrow">→</div>
+                </article>
+
+                <article class="method-card" id="method-cicd" tabindex="0" role="button" aria-expanded="false">
+                    <div class="method-header">
+                        <div class="method-icon">🔄</div>
+                        <div class="method-meta">
+                            <span class="method-badge badge-pink">Automation</span>
+                            <span class="method-difficulty">★★★☆☆</span>
+                        </div>
+                    </div>
+                    <h3 class="method-name">CI/CD Pipelines</h3>
+                    <p class="method-desc">The glue that connects all strategies. Automated build, test, and deployment
+                        pipelines that ship with confidence.</p>
+                    <ul class="method-points">
+                        <li>GitHub Actions / GitLab CI</li>
+                        <li>Automated testing gates</li>
+                        <li>Environment promotions</li>
+                        <li>Rollback strategies</li>
+                    </ul>
+                    <div class="method-tools">
+                        <span class="tool-tag">GitHub Actions</span>
+                        <span class="tool-tag">ArgoCD</span>
+                        <span class="tool-tag">Jenkins</span>
+                    </div>
+                    <div class="method-arrow">→</div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── COMPARISON TABLE ─── -->
+    <section class="section comparison-section" id="comparison">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Side by Side</span>
+                <h2 class="section-title">How do they stack up?</h2>
+                <p class="section-desc">A quick reference grid of the key trade-offs across every approach.</p>
+            </div>
+            <div class="table-wrapper">
+                <table class="comparison-table" id="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Method</th>
+                            <th>Complexity</th>
+                            <th>Scalability</th>
+                            <th>Cost</th>
+                            <th>Control</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="t-icon">🖥</span> VPS / Bare Metal</td>
+                            <td><span class="bar-wrap"><span class="bar bar-3"></span></span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-2"></span></span></td>
+                            <td class="pill-cell"><span class="pill pill-low">Low</span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-5"></span></span></td>
+                            <td class="best-for">Full control, budget tight</td>
+                        </tr>
+                        <tr>
+                            <td><span class="t-icon">☁️</span> PaaS</td>
+                            <td><span class="bar-wrap"><span class="bar bar-2"></span></span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-3"></span></span></td>
+                            <td class="pill-cell"><span class="pill pill-mid">Medium</span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-2"></span></span></td>
+                            <td class="best-for">Startups, quick shipping</td>
+                        </tr>
+                        <tr>
+                            <td><span class="t-icon">🐳</span> Docker</td>
+                            <td><span class="bar-wrap"><span class="bar bar-3"></span></span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-4"></span></span></td>
+                            <td class="pill-cell"><span class="pill pill-low">Low</span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-4"></span></span></td>
+                            <td class="best-for">Dev/prod parity</td>
+                        </tr>
+                        <tr class="row-featured">
+                            <td><span class="t-icon">☸️</span> Kubernetes</td>
+                            <td><span class="bar-wrap"><span class="bar bar-5"></span></span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-5"></span></span></td>
+                            <td class="pill-cell"><span class="pill pill-high">High</span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-5"></span></span></td>
+                            <td class="best-for">Large-scale production</td>
+                        </tr>
+                        <tr>
+                            <td><span class="t-icon">⚡</span> Serverless</td>
+                            <td><span class="bar-wrap"><span class="bar bar-2"></span></span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-5"></span></span></td>
+                            <td class="pill-cell"><span class="pill pill-low">Pay/use</span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-1"></span></span></td>
+                            <td class="best-for">Event-driven workloads</td>
+                        </tr>
+                        <tr>
+                            <td><span class="t-icon">🌍</span> Static / CDN</td>
+                            <td><span class="bar-wrap"><span class="bar bar-1"></span></span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-5"></span></span></td>
+                            <td class="pill-cell"><span class="pill pill-low">Minimal</span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-1"></span></span></td>
+                            <td class="best-for">Frontend, docs, marketing</td>
+                        </tr>
+                        <tr>
+                            <td><span class="t-icon">🔄</span> CI/CD</td>
+                            <td><span class="bar-wrap"><span class="bar bar-3"></span></span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-4"></span></span></td>
+                            <td class="pill-cell"><span class="pill pill-low">Low</span></td>
+                            <td><span class="bar-wrap"><span class="bar bar-4"></span></span></td>
+                            <td class="best-for">Teams & automation</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── TIMELINE ─── -->
+    <section class="section timeline-section" id="agenda">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-eyebrow">Talk Agenda</span>
+                <h2 class="section-title">What we'll cover</h2>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item" id="tl-1">
+                    <div class="tl-dot"></div>
+                    <div class="tl-time">0:00</div>
+                    <div class="tl-content">
+                        <h4>Introduction & Context</h4>
+                        <p>Why deployment matters more than you think, and how the landscape evolved.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" id="tl-2">
+                    <div class="tl-dot"></div>
+                    <div class="tl-time">5:00</div>
+                    <div class="tl-content">
+                        <h4>The Old Ways — VPS & Bare Metal</h4>
+                        <p>SSH in, configure nginx, survive on Stack Overflow. Still relevant in 2025.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" id="tl-3">
+                    <div class="tl-dot"></div>
+                    <div class="tl-time">12:00</div>
+                    <div class="tl-content">
+                        <h4>Containers Changed Everything</h4>
+                        <p>Docker deep dive — images, layers, Compose, and why "works on my machine" is dead.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" id="tl-4">
+                    <div class="tl-dot"></div>
+                    <div class="tl-time">22:00</div>
+                    <div class="tl-content">
+                        <h4>Kubernetes & Orchestration</h4>
+                        <p>Pods, services, ingress, Helm. When you need it and when you don't.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" id="tl-5">
+                    <div class="tl-dot"></div>
+                    <div class="tl-time">32:00</div>
+                    <div class="tl-content">
+                        <h4>Serverless & the Edge</h4>
+                        <p>Functions, CDN, static hosting, and the JAMstack. The future is distributed.</p>
+                    </div>
+                </div>
+                <div class="timeline-item" id="tl-6">
+                    <div class="tl-dot"></div>
+                    <div class="tl-time">40:00</div>
+                    <div class="tl-content">
+                        <h4>Q&A — How to Choose?</h4>
+                        <p>A decision framework for your next project. Open discussion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── SPEAKER ─── -->
+    <section class="section speaker-section" id="speaker">
+        <div class="container">
+            <div class="speaker-card">
+                <div class="speaker-avatar">
+                    <div class="avatar-ring"></div>
+                    <div class="avatar-inner">👨‍💻</div>
+                </div>
+                <div class="speaker-info">
+                    <span class="section-eyebrow">Your speaker</span>
+                    <h2 class="speaker-name">Alex Aguirre</h2>
+                    <p class="speaker-bio">
+                        Full-stack engineer passionate about DevOps culture, cloud-native architectures, and making
+                        complex infrastructure concepts approachable for every developer. Has shipped apps on everything
+                        from a Raspberry Pi to multi-region Kubernetes clusters.
+                    </p>
+                    <div class="speaker-tags">
+                        <span class="tag">Docker</span>
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">Node.js</span>
+                        <span class="tag">DevOps</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── CTA FOOTER ─── -->
+    <footer class="footer" id="footer">
+        <div class="footer-glow"></div>
+        <div class="container footer-inner">
+            <div class="footer-logo">
+                <span class="brand-icon">⚡</span>
+                <span class="brand-text">Deploy<span class="brand-accent">All</span></span>
+            </div>
+            <p class="footer-tagline">Ship it. Every way possible.</p>
+            <div class="footer-links">
+                <a href="#hero" class="footer-link">Back to top ↑</a>
+            </div>
+            <p class="footer-copy">Made with ☕ for developers who care about deployment.</p>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
