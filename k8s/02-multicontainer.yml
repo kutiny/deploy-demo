@@ -1,0 +1,112 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-multicontainer
+  labels:
+    app: test-multicontainer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: test-multicontainer
+  template:
+    metadata:
+      labels:
+        app: test-multicontainer
+    spec:
+      containers:
+        - name: test-ing
+          image: '${REGISTRY}/nginx:1.29-alpine3.23-perl'
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            readOnlyRootFilesystem: false
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+              add:
+                - NET_BIND_SERVICE
+          ports:
+            - containerPort: 80
+          volumeMounts:
+            - mountPath: "/var/cache/nginx/"
+              name: nginx-cache
+          livenessProbe:
+            tcpSocket:
+              port: 80
+            initialDelaySeconds: 2
+            timeoutSeconds: 30
+            periodSeconds: 1
+            failureThreshold: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 30
+            timeoutSeconds: 60
+            periodSeconds: 5
+            failureThreshold: 10
+          resources:
+            requests:
+              memory: "100Mi"
+              cpu: "10m"
+            limits:
+              memory: "200Mi"
+              cpu: "100m"
+
+        - name: test-app
+          image: '${REGISTRY}/hello:latest'
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsGroup: 1000
+            runAsUser: 1000
+            capabilities:
+              drop:
+                - ALL
+          ports:
+            - containerPort: 8080
+          env:
+            - name: PORT
+              value: '8080'
+          envFrom:
+            - configMapRef:
+                name: test-configmap
+            - secretRef:
+                name: test-secret
+          volumeMounts:
+            - mountPath: "/mnt/"
+              name: mnt-volume
+          livenessProbe:
+            tcpSocket:
+              port: 8080
+            initialDelaySeconds: 2
+            timeoutSeconds: 30
+            periodSeconds: 1
+            failureThreshold: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 30
+            timeoutSeconds: 60
+            periodSeconds: 5
+            failureThreshold: 10
+          resources:
+            requests:
+              memory: "50Mi"
+              cpu: "10m"
+            limits:
+              memory: "100Mi"
+              cpu: "100m"
+      volumes:
+        - name: mnt-volume
+          emptyDir:
+            sizeLimit: 10Mi
+        - name: nginx-cache
+          emptyDir:
+            sizeLimit: 100Mi
+      imagePullSecrets:
+        - name: registry-credentials
