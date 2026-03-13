@@ -1,3 +1,4 @@
+ARG REGISTRY=docker.io
 FROM ${REGISTRY}/node:24-alpine3.23
 WORKDIR /app
 COPY package.json ./
